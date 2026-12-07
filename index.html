@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Shaaban, developer</title>
+<meta name="description" content="Ali Shaaban builds Laravel web apps, Chrome extensions, Flutter apps and browser games.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/600.css">
+<style>
+:root{
+  --paper:#E9ECEE;
+  --grid:rgba(28,37,51,.07);
+  --ink:#1C2533;
+  --ink-soft:#4A5463;
+  --steel:#7D8792;
+  --red:#C62828;
+  --blue:#1F4FA8;
+  --yellow:#F2B705;
+  --green:#1E8A4C;
+  --chalk:#F7F7F5;
+  --display:"Big Shoulders Display", Impact, sans-serif;
+  --body:"Barlow", system-ui, sans-serif;
+  --hand:"Caveat", "Comic Sans MS", cursive;
+  --margin:clamp(20px,6vw,96px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  overflow-x:hidden;
+}
+/* notebook margin line */
+body::before{
+  content:"";position:fixed;top:0;bottom:0;left:calc(var(--margin) - 18px);
+  width:2px;background:rgba(198,40,40,.35);pointer-events:none;z-index:0;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.wrap{position:relative;z-index:1;padding-left:var(--margin);padding-right:var(--margin);max-width:1400px;margin:0 auto}
+
+/* ---------- nav ---------- */
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px}
+.brand{font-family:var(--display);font-weight:900;font-size:28px;text-decoration:none;letter-spacing:.01em}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-weight:600;font-size:16px;padding:4px 0;border-bottom:2px solid transparent}
+.nav ul a:hover{border-color:var(--red)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(24px,6vh,72px);padding-bottom:40px;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.hero h1{
+  font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(60px,8vw,132px);line-height:.86;letter-spacing:-.01em;
+}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero .intro{max-width:34em;margin-top:28px;font-size:clamp(18px,1.6vw,22px);color:var(--ink-soft)}
+.hero .intro strong{color:var(--ink);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-weight:600;font-size:17px;
+  text-decoration:none;border:2px solid var(--ink);border-radius:3px;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  box-shadow:4px 4px 0 var(--ink);background:var(--chalk);color:var(--ink);cursor:pointer;font-family:inherit;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--red);color:var(--chalk)}
+
+/* barbell */
+.bar-stage{position:relative}
+.barbell{width:100%;height:auto;display:block;overflow:visible}
+.barbell{cursor:pointer}
+.plate{transform-box:fill-box;transform-origin:center;cursor:grab}
+.plate text{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.04em;pointer-events:none}
+.plate.wobble{animation:wobble .5s ease}
+@keyframes wobble{
+  0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}75%{transform:rotate(-1.5deg)}
+}
+.bar-note{
+  position:absolute;left:58%;top:2%;font-family:var(--hand);font-size:clamp(24px,2.6vw,38px);
+  color:var(--red);transform:rotate(-4deg);white-space:nowrap;opacity:0;transition:opacity .5s ease;
+}
+.bar-note.show{opacity:1}
+.bar-hint{font-family:var(--hand);font-size:22px;color:var(--ink-soft);margin-top:8px}
+
+/* ---------- sections ---------- */
+section{padding-top:clamp(72px,12vh,140px)}
+.sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(48px,7vw,96px);line-height:.9}
+.sec-head .note{font-family:var(--hand);font-size:26px;color:var(--red);transform:rotate(-2deg)}
+.lead{max-width:36em;color:var(--ink-soft);margin-bottom:36px}
+
+/* ---------- training log (projects) ---------- */
+.log{border-top:3px solid var(--ink)}
+.log-head,.entry-btn{
+  display:grid;grid-template-columns:minmax(150px,1.1fr) 2fr 1.4fr 1fr 32px;gap:20px;align-items:center;
+}
+.log-head{padding:10px 0;font-size:14px;font-weight:600;color:var(--steel);border-bottom:1px solid rgba(28,37,51,.25)}
+.entry{border-bottom:1px solid rgba(28,37,51,.25)}
+.entry-btn{
+  width:100%;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  padding:22px 0;transition:background .2s ease, padding .2s ease;
+}
+.entry-btn:hover{background:rgba(255,255,255,.55);padding-left:12px;padding-right:12px}
+.entry-name{font-family:var(--display);font-weight:900;font-size:clamp(28px,3vw,40px);line-height:1;text-transform:uppercase}
+.entry-what{color:var(--ink-soft);font-size:17px}
+.entry-stack{font-size:15px;color:var(--ink-soft)}
+.entry-top{font-family:var(--hand);font-size:26px;line-height:1.1;color:var(--ink)}
+.entry-top.pr{color:var(--red)}
+.plus{
+  width:32px;height:32px;position:relative;border:2px solid var(--ink);border-radius:50%;
+  transition:transform .3s ease, background .3s ease;
+}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s ease}
+.entry-btn[aria-expanded="true"] .plus{background:var(--yellow)}
+.entry-btn[aria-expanded="true"] .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.entry-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.entry-panel.open{grid-template-rows:1fr}
+.entry-panel>div{overflow:hidden}
+.panel-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding:6px 0 32px}
+.panel-inner p{color:var(--ink-soft);margin-bottom:14px;max-width:38em}
+.panel-inner ul{list-style:none;margin-bottom:18px}
+.panel-inner li{padding-left:22px;position:relative;margin-bottom:6px;color:var(--ink-soft)}
+.panel-inner li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--plate,var(--red))}
+.shot{
+  aspect-ratio:16/10;border:2px solid var(--ink);border-radius:4px;background:var(--chalk);position:relative;overflow:hidden;
+  box-shadow:6px 6px 0 var(--plate,var(--ink));
+}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .ph{
+  position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;
+  font-family:var(--hand);font-size:24px;color:var(--steel);
+  background:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(28,37,51,.05) 14px 28px);
+}
+.shot.missing .ph{display:grid}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links .btn{padding:10px 16px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+
+/* ---------- about / stack ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.about-grid p{margin-bottom:18px;max-width:34em}
+.rack{display:flex;flex-direction:column;gap:14px}
+.rack-row{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center}
+.rack-row b{font-weight:600}
+.rack-plates{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--chalk);
+}
+
+/* ---------- training ---------- */
+.training{
+  background:var(--ink);color:var(--chalk);margin-top:clamp(72px,12vh,140px);padding-top:clamp(64px,10vh,110px);padding-bottom:clamp(64px,10vh,110px);
+  position:relative;z-index:1;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1.5px,transparent 1.5px);background-size:14px 14px;
+}
+.training .sec-head h2{color:var(--chalk)}
+.training .sec-head .note{color:var(--yellow)}
+.training .lead{color:#B9C0C9}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:56px}
+.day{
+  border:2px solid rgba(247,247,245,.25);border-radius:4px;padding:14px 12px 16px;min-height:132px;position:relative;
+  display:flex;flex-direction:column;gap:6px;
+}
+.day .m{margin-top:auto}
+.day .d{font-size:14px;color:#B9C0C9}
+.day .s{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.2vw,32px);text-transform:uppercase;line-height:.95}
+.day .m{font-size:13px;color:#B9C0C9}
+.day.rest .s{color:#6F7885}
+.day.today{border-color:var(--yellow);background:rgba(242,183,5,.08)}
+.day.today::after{
+  content:"today";position:absolute;top:-16px;right:8px;font-family:var(--hand);font-size:24px;color:var(--yellow);transform:rotate(-6deg);
+}
+.pr-block{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-bottom:56px;padding-bottom:56px;border-bottom:2px solid rgba(247,247,245,.2)}
+.pr-num{font-family:var(--display);font-weight:900;font-size:clamp(120px,18vw,240px);line-height:.8;color:var(--chalk)}
+.pr-num span{font-size:.35em;color:var(--yellow);margin-left:8px}
+.pr-block h3{font-family:var(--display);font-weight:900;font-size:40px;text-transform:uppercase;color:var(--yellow);line-height:1}
+.pr-block p{color:#B9C0C9;max-width:28em;margin-top:8px}
+.counter{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.reps{font-family:var(--display);font-weight:900;font-size:clamp(110px,16vw,200px);line-height:.8;color:var(--yellow);min-width:2ch;text-align:left}
+.reps.bump{animation:bump .25s ease}
+@keyframes bump{50%{transform:scale(1.08)}}
+.counter p{color:#B9C0C9;max-width:30em;margin-bottom:18px}
+.counter .btn{background:var(--yellow);border-color:var(--chalk);box-shadow:4px 4px 0 var(--chalk);color:var(--ink)}
+.counter .btn:hover{box-shadow:6px 6px 0 var(--chalk)}
+.set-msg{font-family:var(--hand);font-size:26px;color:var(--yellow);margin-top:14px;min-height:1.3em}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none;position:relative;max-width:820px}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:var(--ink)}
+.timeline li{position:relative;padding-left:52px;padding-bottom:36px}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:4px;width:25px;height:25px;border-radius:50%;
+  background:var(--chalk);border:3px solid var(--ink);
+}
+.timeline li.now::before{background:var(--red)}
+.timeline .when{font-weight:600;color:var(--steel);font-size:15px}
+.timeline h3{font-family:var(--display);font-weight:900;font-size:32px;text-transform:uppercase;line-height:1;margin:4px 0 6px}
+.timeline p{color:var(--ink-soft);max-width:36em}
+
+/* ---------- contact ---------- */
+.contact{padding-bottom:80px}
+.contact h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(56px,10vw,150px);line-height:.86;max-width:10ch}
+.contact p{max-width:32em;color:var(--ink-soft);margin:24px 0 28px}
+footer{border-top:2px solid var(--ink);margin-top:72px;padding:22px 0 30px;font-size:15px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ---------- progress bar (side) ---------- */
+.overload{
+  position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.overload .kg{font-family:var(--hand);font-size:20px;color:var(--red);min-width:3ch;text-align:center}
+.overload svg{display:block}
+.overload .p{transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease;transform-box:fill-box;transform-origin:center;opacity:0;transform:translateX(14px)}
+.overload .p.on{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .bar-stage{margin-top:12px}
+  .log-head{display:none}
+  .entry-btn{grid-template-columns:1fr 32px;grid-template-areas:"name plus" "what what" "top top";gap:8px 16px}
+  .entry-name{grid-area:name}.entry-what{grid-area:what}.entry-top{grid-area:top}.entry-stack{display:none}.plus{grid-area:plus}
+  .panel-inner,.about-grid{grid-template-columns:1fr;gap:28px}
+  .week{grid-template-columns:repeat(4,1fr)}
+  .counter,.pr-block{grid-template-columns:1fr;gap:16px}
+  .reps{text-align:left}
+  .overload{display:none}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  body::before{display:none}
+  .nav ul{gap:16px}
+  .nav ul li:nth-child(2){display:none}
+  .week{grid-template-columns:repeat(2,1fr)}
+  .rack-row{grid-template-columns:1fr;gap:6px}
+  .bar-note{position:static;display:block;margin-top:6px;transform:rotate(-3deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="overload" aria-hidden="true">
+  <div class="kg" id="kg">20</div>
+  <svg width="40" height="170" viewBox="0 0 40 170">
+    <rect x="18" y="0" width="4" height="170" rx="2" fill="#7D8792"/>
+    <rect class="p" x="4" y="138" width="32" height="10" rx="2" fill="#C62828"/>
+    <rect class="p" x="4" y="124" width="32" height="10" rx="2" fill="#1F4FA8"/>
+    <rect class="p" x="6" y="110" width="28" height="10" rx="2" fill="#F2B705"/>
+    <rect class="p" x="8" y="96"  width="24" height="10" rx="2" fill="#1E8A4C"/>
+    <rect class="p" x="11" y="84" width="18" height="8"  rx="2" fill="#F7F7F5" stroke="#1C2533" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<header class="wrap nav">
+  <a class="brand" href="#top">Ali Shaaban</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero" style="padding-top:clamp(24px,6vh,72px)">
+    <div class="hero-text">
+    <h1 aria-label="Build heavy. Ship daily.">
+      <span class="line"><span>Build heavy.</span></span>
+      <span class="line"><span>Ship daily.</span></span>
+    </h1>
+    <p class="intro">I'm <strong>Ali Shaaban</strong>, a software developer from Lebanon. I build Laravel web apps, Chrome extensions, Flutter apps and browser games, and I put them in front of real users. When I'm not coding, I'm under a barbell.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="#contact">Hire me</a>
+    </div>
+    </div>
+
+    <div class="hero-scene">
+    <div class="bar-stage">
+      <svg class="barbell" id="barbell" viewBox="40 70 830 570" role="img" aria-label="An illustration of me deadlifting 234 kilograms, my deadlift record. The plates are named after the tools I use.">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C9CED4"/><stop offset=".5" stop-color="#8B949E"/><stop offset="1" stop-color="#5E6670"/>
+          </linearGradient>
+        </defs>
+        <rect class="platform" x="40" y="600" width="830" height="14" fill="#1C2533"/>
+        <rect x="250" y="600" width="400" height="14" fill="#A8774A"/>
+        <g id="lifter"></g>
+        <g id="bar">
+          <rect id="shaft" x="300" y="110" width="600" height="10" rx="3" fill="url(#steel)"/>
+          <rect x="40" y="106" width="262" height="18" rx="4" fill="url(#steel)"/>
+          <rect x="290" y="94" width="14" height="42" rx="3" fill="#5E6670"/>
+          <g id="plates"></g>
+          <rect class="clip" id="clipL" x="0" y="100" width="12" height="30" rx="3" fill="#C62828" opacity="0"/>
+          <g id="rightSide">
+            <rect x="898" y="106" width="262" height="18" rx="4" fill="url(#steel)"/>
+            <rect x="896" y="94" width="14" height="42" rx="3" fill="#5E6670"/>
+            <g id="platesR"></g>
+            <rect class="clip" id="clipR" x="0" y="100" width="12" height="30" rx="3" fill="#C62828" opacity="0"/>
+          </g>
+        </g>
+        <g id="hands"></g>
+      </svg>
+      <div class="bar-note" id="barNote">234 kg. My deadlift PR.</div>
+    </div>
+    <p class="bar-hint">Tap me for another rep.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <div class="sec-head">
+      <h2>Training log</h2>
+      <span class="note">things I've shipped</span>
+    </div>
+    <p class="lead">Every project here is live, published or close to launch. Open one to see what it does and how it's built.</p>
+
+    <div class="log" role="list">
+      <div class="log-head" aria-hidden="true">
+        <span>Project</span><span>What it is</span><span>Built with</span><span>Top set</span><span></span>
+      </div>
+
+      <div class="entry" role="listitem" style="--plate:var(--red)">
+        <button class="entry-btn" aria-expanded="false" aria-controls="p1">
+          <span class="entry-name">LinkShelf</span>
+          <span class="entry-what">Chrome extension for parking tabs by project, with reminders and search</span>
+          <span class="entry-stack">React, TypeScript, Manifest V3</span>
+          <span class="entry-top pr">1,000+ installs</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="entry-panel" id="p1"><div><div class="panel-inner">
+          <div>
+            <p>LinkShelf lets you park tabs for later, sort them into projects, get a reminder when it's time to come back, and search them next to your Chrome bookmarks. Everything stays on your device.</p>
+            <ul>
+              <li>Published on the Chrome Web Store, past 1,000 installs with no paid ads</li>
+              <li>Unit and integration tests, plus tests in real Chrome profiles</li>
+              <li>Sync backend in progress</li>
+            </ul>
+            <div class="links">
+              <!-- EDIT: put your Chrome Web Store link here -->
+              <a class="btn" href="https://github.com/AliShaab-an/linkshelf" target="_blank" rel="noopener">View code</a>
+            </div>
+          </div>
+          <div class="shot"><img src="assets/linkshelf.png" alt="LinkShelf screenshot"><div class="ph">add assets/linkshelf.png</div></div>
+        </div></div></div>
+      </div>
+
+      <div class="entry" role="listitem" style="--plate:var(--blue)">
+        <button class="entry-btn" aria-expanded="false" aria-controls="p2">
+          <span class="entry-name">NahjAI</span>
+          <span class="entry-what">Life organizer for tasks, habits, money, workouts and more, in one dashboard</span>
+          <span class="entry-stack">Laravel, Livewire, Oracle Cloud</span>
+          <span class="entry-top">Live in production</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="entry-panel" id="p2"><div><div class="panel-inner">
+          <div>
+            <p>NahjAI brings your daily data into one place: tasks, finance, habits, workouts, nutrition, body metrics, sleep and a journal. The dashboard looks for patterns across all of it.</p>
+            <ul>
+              <li>Built with Laravel and Livewire</li>
+              <li>Deployed and maintained by me on Oracle Cloud</li>
+            </ul>
+            <div class="links">
+              <a class="btn" href="https://nahjai.online" target="_blank" rel="noopener">Open site</a>
+            </div>
+          </div>
+          <div class="shot"><img src="assets/nahjai.png" alt="NahjAI screenshot"><div class="ph">add assets/nahjai.png</div></div>
+        </div></div></div>
+      </div>
+
+      <div class="entry" role="listitem" style="--plate:var(--yellow)">
+        <button class="entry-btn" aria-expanded="false" aria-controls="p3">
+          <span class="entry-name">PlotRoom</span>
+          <span class="entry-what">A place to discuss TV series, on the web and on Android</span>
+          <span class="entry-stack">Flutter, web app, AWS</span>
+          <span class="entry-top">Android in testing</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="entry-panel" id="p3"><div><div class="panel-inner">
+          <div>
+            <p>PlotRoom is built for people who want to talk about the series they're watching. The web app is live on AWS, and the Flutter Android app is in closed testing on Google Play.</p>
+            <ul>
+              <li>Web app hosted on AWS</li>
+              <li>Flutter app sharing the same backend</li>
+            </ul>
+            <div class="links">
+              <!-- EDIT: check this address -->
+              <a class="btn" href="https://plotrooml.online" target="_blank" rel="noopener">Open site</a>
+            </div>
+          </div>
+          <div class="shot"><img src="assets/plotroom.png" alt="PlotRoom screenshot"><div class="ph">add assets/plotroom.png</div></div>
+        </div></div></div>
+      </div>
+
+      <div class="entry" role="listitem" style="--plate:var(--green)">
+        <button class="entry-btn" aria-expanded="false" aria-controls="p4">
+          <span class="entry-name">Ashen Oath</span>
+          <span class="entry-what">2D pixel-art action platformer with a boss fight, shop and saves</span>
+          <span class="entry-stack">TypeScript, Phaser 3, Vite</span>
+          <span class="entry-top">Launching on CrazyGames</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="entry-panel" id="p4"><div><div class="panel-inner">
+          <div>
+            <p>Rakan, last of the Oathguard, wakes beneath a buried city. World 1 is complete: ten levels and a two-phase boss, three weapon families, armor, companions and six enemy types.</p>
+            <ul>
+              <li>Original pixel art, generated with my own scripts</li>
+              <li>CrazyGames SDK with rewarded and midgame ads</li>
+              <li>Touch controls for mobile players</li>
+            </ul>
+            <div class="links">
+              <!-- EDIT: add the CrazyGames link once it's live -->
+              <a class="btn" href="https://github.com/AliShaab-an/ashen-oath" target="_blank" rel="noopener">View code</a>
+            </div>
+          </div>
+          <div class="shot"><img src="assets/ashen-oath.png" alt="Ashen Oath screenshot"><div class="ph">add assets/ashen-oath.png</div></div>
+        </div></div></div>
+      </div>
+
+      <div class="entry" role="listitem" style="--plate:var(--steel)">
+        <button class="entry-btn" aria-expanded="false" aria-controls="p5">
+          <span class="entry-name">SiteFlow</span>
+          <span class="entry-what">Admin panel for contractors to run their projects</span>
+          <span class="entry-stack">Admin dashboard</span>
+          <span class="entry-top">In progress</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="entry-panel" id="p5"><div><div class="panel-inner">
+          <div>
+            <!-- EDIT: describe SiteFlow in your own words -->
+            <p>SiteFlow gives contractors one place to manage their work from the office. It's built and going through final testing before it goes online.</p>
+          </div>
+          <div class="shot"><img src="assets/siteflow.png" alt="SiteFlow screenshot"><div class="ph">add assets/siteflow.png</div></div>
+        </div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="about">
+    <div class="sec-head">
+      <h2>About</h2>
+      <span class="note">the short version</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I graduated in computer science from the Lebanese International University in 2025 and started out as a software developer at ClinGroup Holding. Since then I've been building and shipping my own products.</p>
+        <p>I like taking something from an idea to a thing people use: the backend, the interface, the deployment, and the fixes after launch. I write tests, I explain my decisions, and I keep clients updated without being asked.</p>
+        <p>I work in English and Arabic.</p>
+      </div>
+      <div class="rack" aria-label="Tools I use">
+        <div class="rack-row"><b>Web</b><div class="rack-plates"><span class="chip">Laravel</span><span class="chip">Livewire</span><span class="chip">PHP</span><span class="chip">React</span><span class="chip">Tailwind</span></div></div>
+        <div class="rack-row"><b>Extensions</b><div class="rack-plates"><span class="chip">TypeScript</span><span class="chip">Manifest V3</span><span class="chip">WXT</span><span class="chip">Vitest</span></div></div>
+        <div class="rack-row"><b>Mobile</b><div class="rack-plates"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">FastAPI</span><span class="chip">Supabase</span></div></div>
+        <div class="rack-row"><b>Games</b><div class="rack-plates"><span class="chip">Phaser 3</span><span class="chip">Vite</span></div></div>
+        <div class="rack-row"><b>Data and ops</b><div class="rack-plates"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Oracle Cloud</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="training" id="training">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Off the keyboard</h2>
+      <span class="note">my weekly split</span>
+    </div>
+    <p class="lead">Bodybuilding taught me how I work: show up on schedule, log everything, and add a little more each week. The same habits ship software.</p>
+
+        <div class="week" id="week">
+      <div class="day" data-day="1"><span class="d">Monday</span><span class="s">Push</span><span class="m">Chest, shoulders, triceps</span></div>
+      <div class="day" data-day="2"><span class="d">Tuesday</span><span class="s">Pull</span><span class="m">Back, biceps</span></div>
+      <div class="day" data-day="3"><span class="d">Wednesday</span><span class="s">Legs</span><span class="m">Quads, hamstrings, calves</span></div>
+      <div class="day" data-day="4"><span class="d">Thursday</span><span class="s">Chest and back</span><span class="m">Upper body</span></div>
+      <div class="day" data-day="5"><span class="d">Friday</span><span class="s">Arms</span><span class="m">Biceps, triceps</span></div>
+      <div class="day" data-day="6"><span class="d">Saturday</span><span class="s">Legs</span><span class="m">Quads, hamstrings, calves</span></div>
+      <div class="day rest" data-day="0"><span class="d">Sunday</span><span class="s">Rest</span><span class="m">Recover</span></div>
+    </div>
+
+    <div class="pr-block">
+      <div class="pr-num">234<span>kg</span></div>
+      <div>
+        <h3>Deadlift PR</h3>
+        <p>My best pull so far, set in December 2026.</p>
+      </div>
+    </div>
+
+    <div class="counter">
+      <div class="reps" id="reps" aria-live="polite">0</div>
+      <div>
+        <p>Every set starts with one rep. Try a set of ten.</p>
+        <button class="btn" id="repBtn" type="button">Do a rep</button>
+        <div class="set-msg" id="setMsg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="experience">
+  <div class="sec-head">
+    <h2>Progress</h2>
+    <span class="note">how I got here</span>
+  </div>
+  <ol class="timeline">
+    <li>
+      <span class="when">2022 to 2025</span>
+      <h3>Computer science degree</h3>
+      <p>Bachelor of Engineering at the Lebanese International University. Final project: a Flutter app with a FastAPI backend.</p>
+    </li>
+    <li>
+      <span class="when">2025</span>
+      <h3>Software developer, ClinGroup Holding</h3>
+      <p>My first job after graduating, building web software for the company.</p>
+    </li>
+    <li class="now">
+      <span class="when">2025 to now</span>
+      <h3>Independent developer</h3>
+      <p>Building and shipping my own products: a Chrome extension with over a thousand users, two live web apps, a Flutter app and a browser game.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap contact" id="contact">
+  <h2>Got a project? Let's lift it.</h2>
+  <p>I take on web apps, Chrome extensions, Flutter apps and bug fixes. Tell me what you need, and I'll reply with a plan and a time estimate.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="mailto:ali.shaaban2002@gmail.com">Email me</a>
+    <a class="btn" href="https://www.upwork.com/freelancers/~01cb7248026d5d735f" target="_blank" rel="noopener">Hire me on Upwork</a>
+    <a class="btn" href="https://github.com/AliShaab-an" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <footer>
+    <span>Ali Shaaban, Lebanon</span>
+    <span>Built by hand. Hosted on Cloudflare Pages.</span>
+  </footer>
+</section>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* ---------- barbell + lifter ---------- */
+  // 20 kg bar + 2 x 107 kg = 234 kg
+  const PLATES = [
+    {kg:25, fill:'#C62828', label:'LARAVEL',    w:36, h:210, t:'#F7F7F5'},
+    {kg:25, fill:'#C62828', label:'LIVEWIRE',   w:36, h:210, t:'#F7F7F5'},
+    {kg:25, fill:'#C62828', label:'FLUTTER',    w:36, h:210, t:'#F7F7F5'},
+    {kg:15, fill:'#F2B705', label:'TYPESCRIPT', w:28, h:186, t:'#1C2533'},
+    {kg:10, fill:'#1E8A4C', label:'REACT',      w:24, h:164, t:'#F7F7F5'},
+    {kg:5,  fill:'#F7F7F5', label:'PYTHON',     w:20, h:150, t:'#1C2533'},
+    {kg:2,  fill:'#1F4FA8', label:'PHP',        w:14, h:96,  t:'#F7F7F5'},
+  ];
+  const plateG = document.getElementById('plates');
+  const plateR = document.getElementById('platesR');
+  const CY = 115, GAP = 3;
+  const els = [];
+  let xr = 912, xl = 288;
+  const set = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); return el; };
+  const mk = (tag, o) => set(document.createElementNS(NS, tag), o || {});
+  PLATES.forEach((p, i) => {
+    ['R','L'].forEach(side => {
+      const g = mk('g', {class:'plate', tabindex:0, role:'button', 'aria-label':`${p.label.toLowerCase()} plate, ${p.kg} kilograms`});
+      const x = side === 'R' ? xr : xl - p.w;
+      g.appendChild(mk('rect', {x, y:CY - p.h/2, width:p.w, height:p.h, rx:5, fill:p.fill, stroke:'#1C2533', 'stroke-width':2}));
+      g.appendChild(mk('rect', {x:x+2, y:CY-14, width:p.w-4, height:28, rx:3, fill:'rgba(0,0,0,.18)'}));
+      const tx = x + p.w/2 + 5;
+      if (p.h > 120){
+        const t = mk('text', {x:tx, y:CY-22, fill:p.t, 'text-anchor':'start', transform:`rotate(-90 ${tx} ${CY-22})`}); t.textContent = p.label; g.appendChild(t);
+        const t2 = mk('text', {x:tx, y:CY+22, fill:p.t, 'text-anchor':'end', transform:`rotate(-90 ${tx} ${CY+22})`, opacity:.8}); t2.textContent = p.kg + ' KG'; g.appendChild(t2);
+      }
+      (side === 'R' ? plateR : plateG).appendChild(g);
+      els.push({g, side, i});
+    });
+    xr += p.w + GAP; xl -= p.w + GAP;
+  });
+  document.getElementById('clipR').setAttribute('x', xr + 2);
+  document.getElementById('clipL').setAttribute('x', xl - 14);
+
+  // ---- the lifter: a front-view figure posed between setup (t=0) and lockout (t=1)
+  const POSE = {
+    knee:  [[62,515],[40,470]],
+    hip:   [[38,450],[36,345]],
+    sh:    [[64,335],[64,192]],
+    hand:  [[68,495],[64,352]],
+    head:  [[0,290],[0,140]],
+  };
+  const FOOT = [44,600];
+  const lifter = document.getElementById('lifter');
+  const handsG = document.getElementById('hands');
+  const barG = document.getElementById('bar');
+  const INK = '#1C2533', SKIN = '#E2AE8A', HAIR = '#2A211D', SHIRT = '#24324A', PANTS = '#3D4757', SHOE = '#F7F7F5';
+  const line = (w, c) => mk('path', {fill:'none', stroke:c, 'stroke-width':w, 'stroke-linecap':'round', 'stroke-linejoin':'round'});
+  // each limb = an ink outline under a coloured fill, like the plates
+  const limb = (w, c) => { const o = line(w + 5, INK), f = line(w, c); return {o, f, d(v){ o.setAttribute('d', v); f.setAttribute('d', v); }}; };
+  const legL = limb(36, PANTS), legR = limb(36, PANTS);
+  const armL = limb(22, SKIN), armR = limb(22, SKIN);
+  const slvL = limb(26, SHIRT), slvR = limb(26, SHIRT);
+  const neck = limb(22, SKIN);
+  const shoeL = mk('rect', {width:58, height:18, rx:8, fill:SHOE, stroke:INK, 'stroke-width':2.5});
+  const shoeR = shoeL.cloneNode();
+  const torso = mk('path', {fill:SHIRT, stroke:INK, 'stroke-width':2.5, 'stroke-linejoin':'round'});
+  const belt = mk('rect', {height:24, rx:3, fill:'#C62828', stroke:INK, 'stroke-width':2.5});
+  const buckle = mk('rect', {width:16, height:14, rx:2, fill:'none', stroke:'#F2B705', 'stroke-width':3});
+  const earL = mk('circle', {r:7, fill:SKIN, stroke:INK, 'stroke-width':2.5});
+  const earR = earL.cloneNode();
+  const face = mk('ellipse', {rx:29, ry:35, fill:SKIN, stroke:INK, 'stroke-width':2.5});
+  const hair = mk('path', {fill:HAIR, stroke:INK, 'stroke-width':2, 'stroke-linejoin':'round'});
+  const beard = mk('path', {fill:HAIR});
+  const stache = line(6, HAIR);
+  const lensL = mk('rect', {width:20, height:13, rx:2, fill:'rgba(255,255,255,.45)', stroke:'#0E1117', 'stroke-width':3.5});
+  const lensR = lensL.cloneNode();
+  const bridge = line(3, '#0E1117');
+  const eyeL = mk('circle', {r:2.4, fill:INK});
+  const eyeR = eyeL.cloneNode();
+  const brows = line(3.5, HAIR);
+  const lips = mk('ellipse', {rx:7, ry:3, fill:'#C98B70'});
+  const headG = mk('g');
+  headG.append(earL, earR, face, beard, lips, stache, hair, lensL, lensR, bridge, eyeL, eyeR, brows);
+  const handL = mk('circle', {r:14, fill:SKIN, stroke:INK, 'stroke-width':2.5});
+  const handR = handL.cloneNode();
+  lifter.append(
+    legL.o, legR.o, legL.f, legR.f, shoeL, shoeR,
+    neck.o, neck.f, torso, belt, buckle,
+    armL.o, armR.o, armL.f, armR.f, slvL.o, slvR.o, slvL.f, slvR.f,
+    headG
+  );
+  handsG.append(handL, handR);
+
+  let CX = 600, curT = 0;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const pt = (k, t, s) => [CX + s * lerp(POSE[k][0][0], POSE[k][1][0], t), lerp(POSE[k][0][1], POSE[k][1][1], t)];
+  function draw(t){
+    curT = t;
+    const P = {};
+    [-1, 1].forEach(s => { for (const k in POSE) P[k + s] = pt(k, t, s); });
+    const f = s => [CX + s * FOOT[0], FOOT[1] - 8];
+    const along = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+    legL.d(`M${f(-1)} L${P['knee-1']} L${P['hip-1']}`);
+    legR.d(`M${f(1)} L${P['knee1']} L${P['hip1']}`);
+    set(shoeL, {x:CX - FOOT[0] - 34, y:FOOT[1] - 16});
+    set(shoeR, {x:CX + FOOT[0] - 24, y:FOOT[1] - 16});
+    const hd = P['head1'], hx = hd[0], hy = hd[1];
+    neck.d(`M${CX},${P['sh1'][1] + 6} L${CX},${hy + 26}`);
+    // shirt: wider at the shoulders, tucked under the belt
+    const sh1 = P['sh1'], sh0 = P['sh-1'], h1 = P['hip1'], h0 = P['hip-1'];
+    torso.setAttribute('d', `M${h0[0] - 4},${h0[1]} L${h1[0] + 4},${h1[1]} L${sh1[0] + 10},${sh1[1] + 8} Q${sh1[0] + 6},${sh1[1] - 8} ${sh1[0] - 14},${sh1[1] - 10} L${sh0[0] + 14},${sh0[1] - 10} Q${sh0[0] - 6},${sh0[1] - 8} ${sh0[0] - 10},${sh0[1] + 8} Z`);
+    const bw = (h1[0] - h0[0]) + 22;
+    set(belt, {x:CX - bw / 2, y:h1[1] - 26, width:bw});
+    set(buckle, {x:CX - 8, y:h1[1] - 21});
+    armL.d(`M${sh0} L${P['hand-1']}`);
+    armR.d(`M${sh1} L${P['hand1']}`);
+    slvL.d(`M${sh0} L${along(sh0, P['hand-1'], .3)}`);
+    slvR.d(`M${sh1} L${along(sh1, P['hand1'], .3)}`);
+    // head: short dark hair, full beard, black rectangular glasses
+    set(earL, {cx:hx - 29, cy:hy + 2}); set(earR, {cx:hx + 29, cy:hy + 2});
+    set(face, {cx:hx, cy:hy});
+    hair.setAttribute('d', `M${hx-30},${hy-2} C${hx-36},${hy-40} ${hx-18},${hy-54} ${hx+4},${hy-52} C${hx+26},${hy-52} ${hx+38},${hy-38} ${hx+30},${hy-2} L${hx+27},${hy-16} C${hx+18},${hy-24} ${hx-4},${hy-27} ${hx-14},${hy-22} C${hx-20},${hy-20} ${hx-25},${hy-17} ${hx-27},${hy-14} Z`);
+    beard.setAttribute('d', `M${hx-29},${hy+2} C${hx-29},${hy+34} ${hx-14},${hy+46} ${hx},${hy+47} C${hx+14},${hy+46} ${hx+29},${hy+34} ${hx+29},${hy+2} L${hx+23},${hy+9} C${hx+19},${hy+18} ${hx+10},${hy+18} ${hx},${hy+18} C${hx-10},${hy+18} ${hx-19},${hy+18} ${hx-23},${hy+9} Z`);
+    set(lips, {cx:hx, cy:hy + 27});
+    headG.setAttribute('transform', `translate(${hx} ${hy}) scale(1.18) translate(${-hx} ${-hy})`);
+    stache.setAttribute('d', `M${hx-11},${hy+21} Q${hx},${hy+15} ${hx+11},${hy+21}`);
+    set(lensL, {x:hx - 25, y:hy - 8}); set(lensR, {x:hx + 5, y:hy - 8});
+    bridge.setAttribute('d', `M${hx-5},${hy-3} L${hx+5},${hy-3}`);
+    set(eyeL, {cx:hx - 15, cy:hy - 1}); set(eyeR, {cx:hx + 15, cy:hy - 1});
+    // brows pull down a little at the top of the lift
+    const bt = Math.max(0, t - .6) * 6;
+    brows.setAttribute('d', `M${hx-25},${hy-14} L${hx-7},${hy-13 + bt} M${hx+7},${hy-13 + bt} L${hx+25},${hy-14}`);
+    set(handL, {cx:P['hand-1'][0], cy:P['hand-1'][1]});
+    set(handR, {cx:P['hand1'][0], cy:P['hand1'][1]});
+    barG.setAttribute('transform', `translate(0 ${P['hand1'][1] - CY})`);
+  }
+
+  // narrow screens: shorten the shaft and keep the lifter centred between the collars
+  const svg = document.getElementById('barbell');
+  function fitBar(){
+    const D = 300;
+    document.getElementById('rightSide').setAttribute('transform', `translate(${-D} 0)`);
+    document.getElementById('shaft').setAttribute('width', 600 - D);
+    CX = 600 - D / 2;
+    svg.setAttribute('viewBox', `40 70 ${1130 - D} 570`);
+    draw(curT);
+  }
+  fitBar(); addEventListener('resize', fitBar);
+
+  const note = document.getElementById('barNote');
+  const clips = document.querySelectorAll('.clip');
+  const easeIO = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+  let busy = false;
+  function tween(from, to, ms, ease){
+    return new Promise(res => {
+      const t0 = performance.now();
+      const step = now => {
+        const k = Math.max(0, Math.min(1, (now - t0) / ms));
+        draw(lerp(from, to, ease(k)));
+        k < 1 ? requestAnimationFrame(step) : res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function rep(){
+    if (busy || reduce) return;
+    busy = true;
+    // slow off the floor, faster through the knees: the pull
+    await tween(0, 1, 1500, x => easeIO(Math.pow(x, 1.25)));
+    note.classList.add('show');
+    await wait(1000);
+    await tween(1, 0, 1000, easeIO);
+    busy = false;
+  }
+
+  function start(){
+    if (reduce){ draw(1); clips.forEach(c => c.setAttribute('opacity', 1)); note.classList.add('show'); return; }
+    draw(0);
+    els.forEach(({g, side, i}) => {
+      g.style.opacity = 0;
+      g.animate(
+        [{transform:`translateX(${side === 'R' ? 320 : -320}px)`, opacity:0},{transform:'translateX(0)', opacity:1, offset:.85},{transform:'translateX(0)', opacity:1}],
+        {duration:560, delay:700 + i*200 + (side === 'L' ? 80 : 0), easing:'cubic-bezier(.2,.9,.25,1)', fill:'forwards'}
+      ).onfinish = () => { g.style.opacity = 1; };
+    });
+    const t0 = 700 + PLATES.length*200 + 450;
+    setTimeout(() => clips.forEach(c => c.animate([{opacity:0, transform:'translateY(-30px)'},{opacity:1, transform:'none'}], {duration:300, easing:'ease-out', fill:'forwards'})), t0);
+    setTimeout(rep, t0 + 500);
+    // another rep every 9 seconds while the hero is on screen
+    let visible = true;
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(svg);
+    setInterval(() => { if (visible && !document.hidden) rep(); }, 9000);
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+
+  // tap a plate: it rattles. Tap anywhere else on the scene: another rep.
+  svg.addEventListener('click', e => {
+    const g = e.target.closest('.plate');
+    if (g){ g.classList.remove('wobble'); void g.getBBox(); g.classList.add('wobble'); return; }
+    rep();
+  });
+  svg.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('plate')){
+      e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+    }
+  });
+
+  /* ---------- project log ---------- */
+  document.querySelectorAll('.entry-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('open', !open);
+    });
+  });
+  // screenshots: show a placeholder until the image exists
+  document.querySelectorAll('.shot img').forEach(img => {
+    const miss = () => { img.parentElement.classList.add('missing'); img.style.display = 'none'; };
+    img.addEventListener('error', miss);
+    if (img.complete && img.naturalWidth === 0) miss();
+  });
+
+  /* ---------- side progress: plates load as you scroll ---------- */
+  const sideP = [...document.querySelectorAll('.overload .p')];
+  const kg = document.getElementById('kg');
+  const KG = [20, 70, 120, 170, 210, 234]; // bar, then each pair of plates
+  let ticking = false;
+  function onScroll(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const pct = max > 0 ? scrollY / max : 0;
+    const n = Math.min(sideP.length, Math.floor(pct * (sideP.length + .2)));
+    sideP.forEach((p, i) => p.classList.toggle('on', i < n));
+    kg.textContent = KG[n];
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  /* ---------- training ---------- */
+  const today = new Date().getDay();
+  const d = document.querySelector(`.day[data-day="${today}"]`);
+  if (d) d.classList.add('today');
+
+  let reps = 0;
+  const repEl = document.getElementById('reps');
+  const msg = document.getElementById('setMsg');
+  const repBtn = document.getElementById('repBtn');
+  repBtn.addEventListener('click', () => {
+    if (reps >= 10){ reps = 0; msg.textContent = ''; repBtn.textContent = 'Do a rep'; }
+    reps++;
+    repEl.textContent = reps;
+    repEl.classList.remove('bump'); void repEl.offsetWidth; repEl.classList.add('bump');
+    if (reps === 8) msg.textContent = 'Two more. Keep the form.';
+    if (reps === 10){ msg.textContent = 'Set complete. Rest 90 seconds.'; repBtn.textContent = 'Start a new set'; }
+  });
+})();
+</script>
+</body>
+</html>
